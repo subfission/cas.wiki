@@ -24,3 +24,14 @@ You would now have access to `cas()->user()`, usually collected by middleware or
     }
 
 You would now have access to the cas user via session or by `cas()->user()`.
+
+# Logout From route
+
+    get('/auth/logout', [
+        'middleware' => 'cas.auth', 
+        function(){ 
+            cas()->logout(); 
+        }
+    ]);
+
+_**Note**: The `cas.auth` middleware is optional, but you will need to handle the error when a user tries to logout when they do not have a cas session._
