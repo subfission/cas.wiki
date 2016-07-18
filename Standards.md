@@ -19,4 +19,4 @@ Releases
 3 represents a patch level release number.
 
 ### 1.2.3-x
-x represents a patch level with release type.  This can be alpha, beta, or none.  Alpha and beta releases will be marked as not ready for production.
+x represents a patch level with release type.  This can be alpha or beta.  Alpha and beta releases will be marked as not ready for production.
