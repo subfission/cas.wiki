@@ -12,7 +12,7 @@ You would now have access to `cas()->user()`, usually collected by middleware or
 
     public function handle($request, Closure $next)
     {
-        if( ! cas()->isAuthenticated() )
+        if( ! cas()->checkAuthentication() )
         {
             if ($request->ajax()) {
                 return response('Unauthorized.', 401);
