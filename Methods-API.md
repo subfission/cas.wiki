@@ -51,11 +51,19 @@ can only be called after authenticate() or an error wil be thrown.
     cas()->getAttributes()
 
 ## isAuthenticated
-Checks to see is user is authenticated
+Checks to see is user is authenticated.  Overridden when masquerading.
 
 **@return bool**
 
     cas()->isAuthenticated()
+
+
+## checkAuthentication
+Checks to see if the user is authenticated locally or has a global CAS session.  Overridden when masquerading.
+
+**@return bool**
+
+    cas()->checkAuthentication()
 
 
 ## Dynamic calls
