@@ -9,7 +9,7 @@ Require this package using composer from command line in your Laravel 5 director
 
     $ composer require "subfission/cas":"dev-master"
 
-After updating composer, add the ServiceProvider to the providers array in app/config/app.php
+**After updating composer, add the ServiceProvider to the providers array in app/config/app.php
 
     'Subfission\Cas\CasServiceProvider',
 
@@ -19,13 +19,15 @@ Add the middelware to your Kernel.php file or leverage your own:
 	'cas.guest' => 'Subfission\Cas\Middleware\RedirectCASAuthenticated',
 *NOTE: I provided this sample middleware for your usage.  If you need a more custom solution, create your middleware and modify these paths accordingly.*
 
-As well as the Facade to your app.php config file:
+**As well as the Facade to your app.php config file:
 
 	'Cas' => 'Subfission\Cas\Facades\Cas',
 
 Now publish the configuration file:
 
     $ php artisan vendor:publish
+
+**_NOTE: this step can be omitted after version 5.4._
 
 Configuration
 ==
