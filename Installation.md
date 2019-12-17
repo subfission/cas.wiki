@@ -7,7 +7,11 @@ Example Install Using Master Branch
 ==
 Require this package using composer from command line in your Laravel 5 directory:
 
-    $ composer require "subfission/cas":"dev-master"
+    $ composer require "subfission/cas":"<3.*"
+
+Require this package using composer from command line in your Laravel 6 directory:
+
+    $ composer require "subfission/cas":">=3.*"
 
 **After updating composer, add the ServiceProvider to the providers array in app/config/app.php
 
