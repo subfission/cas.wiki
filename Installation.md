@@ -13,7 +13,7 @@ Require this package using composer from command line in your Laravel 6 director
 
     $ composer require "subfission/cas":">=3.*"
 
-**( laravel <= v5.4 )** - **After updating composer, add the ServiceProvider to the providers array in app/config/app.php
+**After updating composer, add the ServiceProvider to the providers array in app/config/app.php
 
     'Subfission\Cas\CasServiceProvider',
 
