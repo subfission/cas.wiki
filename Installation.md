@@ -15,7 +15,7 @@ Require this package using composer from command line in your Laravel 6 director
 
 **After updating composer, add the ServiceProvider to the providers array in app/config/app.php
 
-    'Subfission\Cas\CasServiceProvider',
+    'Subfission\Cas\CasServiceProvider::class',
 
 Add the middelware to your Kernel.php file or leverage your own:
 
