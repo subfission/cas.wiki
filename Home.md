@@ -21,5 +21,5 @@ Secondly, CAS relies on a third party library called phpCAS that is automagicall
 
 Finally, phpCAS library requires php-curl.  The version of curl is determined by the version of php you use.  Check your Linux distribution for the installation procedures for your version of curl, if you don't already have this dependency.  Windows' users can check the php website for installation procedures.
 
-==
-Check out this great [wikipedia](https://en.wikipedia.org/wiki/Central_Authentication_Service) article for even more CAS information!
+
+* Check out this great [wikipedia](https://en.wikipedia.org/wiki/Central_Authentication_Service) article for even more CAS information!
