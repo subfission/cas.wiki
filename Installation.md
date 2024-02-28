@@ -19,13 +19,13 @@ Require this package using composer from command line in your Laravel 6 director
 
 Add the middelware to your Kernel.php file or leverage your own:
 
-	'cas.auth'  => 'Subfission\Cas\Middleware\CASAuth',
-	'cas.guest' => 'Subfission\Cas\Middleware\RedirectCASAuthenticated',
+	'cas.auth'  => 'Subfission\Cas\Middleware\CASAuth::class',
+	'cas.guest' => 'Subfission\Cas\Middleware\RedirectCASAuthenticated::class',
 *NOTE: I provided this sample middleware for your usage.  If you need a more custom solution, create your middleware and modify these paths accordingly.*
 
 **As well as the Facade to your app.php config file:
 
-	'Cas' => 'Subfission\Cas\Facades\Cas',
+	'Cas' => 'Subfission\Cas\Facades\Cas::class',
 
 Now publish the configuration file:
 
