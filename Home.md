@@ -15,7 +15,7 @@ CAS allows multi-tier authentication via proxy address. A cooperating back-end s
 
 Laravel with CAS requires three things.  
 
-First, you need at least php5.5.  Most environments will be using php 5.6 or 7.0 by now (2016).  If you are using an older version, you will need to update.
+First, you need at least PHP 7.2.  If you are using an older version, you will need to update.
 
 Secondly, CAS relies on a third party library called phpCAS that is automagically installed with composer. You don't need to worry about this one.
 
