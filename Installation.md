@@ -17,14 +17,6 @@ Add the middelware to your Kernel.php file or leverage your own:
 	'cas.guest' => 'Subfission\Cas\Middleware\RedirectCASAuthenticated::class',
 *NOTE: I provided this sample middleware for your usage.  If you need a more custom solution, create your middleware and modify these paths accordingly.*
 
-Now publish the configuration file:
+The configuration file may be optionally published, but the package can be fully configured through environment variables.
 
-    $ php artisan vendor:publish
-
-**_NOTE: this step can be omitted after version 5.4._
-
-Configuration
-==
-Edit the cas.php configuration file after you publish it, with your server's settings.  
-
-Read the comments in the config file for further help.
+TODO: document variables
