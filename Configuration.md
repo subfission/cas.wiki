@@ -1,6 +1,10 @@
 Configuration is done through environment variables. Set these values through your normal environment methods.
 
-## CAS Hostname
+## Important Confguration Options
+
+These are the most common variables you will need to set for your application to work with CAS.
+
+### CAS Hostname
 
 | Variable | Default |
 |-------------|---------|
@@ -8,7 +12,7 @@ Configuration is done through environment variables. Set these values through yo
 
 The host name of the CAS server. This is used to construct the URL used during the authentication process.
 
-## CAS Authorized Hosts
+### CAS Authorized Hosts
 
 | Variable | Default |
 |-------------|---------|
@@ -16,48 +20,7 @@ The host name of the CAS server. This is used to construct the URL used during t
 
 This is used when SAML is active and is recommended for protecting against DOS attacks.  If using load balanced hosts, then separate each with a comma.
 
-## CAS Session Cookie Name
-
-| Variable | Default |
-|-------------|---------|
-| CAS_SESSION_NAME | CASAuth |
-
-The name of the cookie used to store the CAS session.
-
-## CAS Control Sessions
-
-| Variable | Default |
-|-------------|---------|
-| CAS_CONTROL_SESSIONS | false |
-
-Laravel has it's own authentication sessions. Unless you want phpCAS to manage the session, leave this set to false.  Note that the middleware and redirect classes will be handling removal of the Laravel sessions when this is set to false.
-
-
-## CAS Proxy
-
-| Variable | Default |
-|-------------|---------|
-| CAS_PROXY | false |
-
-Enable proxy mode for the CAS client.
-
-## CAS Port
-
-| Variable | Default |
-|-------------|---------|
-| CAS_PORT | 443 |
-
-The HTTP port used for the connection to the CAS server.
-
-## CAS URI
-
-| Variable | Default |
-|-------------|---------|
-| CAS_URI | /cas |
-
-The path portion of the URL for the CAS service.
-
-## CAS Client Service
+### CAS Client Service
 
 | Variable | Default |
 |-------------|---------|
@@ -65,7 +28,63 @@ The path portion of the URL for the CAS service.
 
 The client service(s) authorized to make requests to the CAS service provider. This may be a comma separated list.
 
-## CAS Validation
+### phpCAS Loggging (added in 5.0.0)
+
+| Variable | Default |
+|-------------|---------|
+| CAS_LOG | null |
+
+Sets the log method for phpCAS. phpCAS logs are verbose, multi-line, INFO log entries. Consider the implications when choosing a log approach. One of:
+
+1. null (default) = no logging
+2. laravel = use the Laravel MonoLog instance
+3. /path/to/file = create a new log at the given file path
+
+## Other
+
+There are a number of other options available to control the behavior of the CAS client. The default configuration should be sufficient to get started with development, but you should review and harden your configuration before deploying to production.
+
+### CAS Session Cookie Name
+
+| Variable | Default |
+|-------------|---------|
+| CAS_SESSION_NAME | CASAuth |
+
+The name of the cookie used to store the CAS session.
+
+### CAS Control Sessions
+
+| Variable | Default |
+|-------------|---------|
+| CAS_CONTROL_SESSIONS | false |
+
+Laravel has it's own authentication sessions. Unless you want phpCAS to manage the session, leave this set to false.  Note that the middleware and redirect classes will be handling removal of the Laravel sessions when this is set to false.
+
+### CAS Proxy
+
+| Variable | Default |
+|-------------|---------|
+| CAS_PROXY | false |
+
+Enable proxy mode for the CAS client.
+
+### CAS Port
+
+| Variable | Default |
+|-------------|---------|
+| CAS_PORT | 443 |
+
+The HTTP port used for the connection to the CAS server.
+
+### CAS URI
+
+| Variable | Default |
+|-------------|---------|
+| CAS_URI | /cas |
+
+The path portion of the URL for the CAS service.
+
+### CAS Validation
 
 | Variable | Default |
 |-------------|---------|
@@ -79,7 +98,7 @@ Method for validating the CAS server TLS certificate. One of:
 
 **Using a valid certificate from a trusted CA is highly recommended**
 
-## CA Certificate
+### CA Certificate
 
 | Variable | Default |
 |-------------|---------|
@@ -87,7 +106,7 @@ Method for validating the CAS server TLS certificate. One of:
 
 Path to the CA certificate file.  For production use the CA certificate that is the issuer of the cert.
 
-## CN Validation
+### CN Validation
 
 | Variable | Default |
 |-------------|---------|
@@ -95,7 +114,7 @@ Path to the CA certificate file.  For production use the CA certificate that is 
 
 Applies only if using a CA certificate. If for some reason you want to disable validating the certificate intermediaries, here is where you can.  Recommended to leave this set with default (true).
 
-## CAS Login URL
+### CAS Login URL
 
 | Variable | Default |
 |-------------|---------|
@@ -103,7 +122,7 @@ Applies only if using a CA certificate. If for some reason you want to disable v
 
 The full URL of the CAS service. This will be constructed from other variables if left blank and should rarely need to be used.
 
-## CAS Logout URL
+### CAS Logout URL
 
 | Variable | Default |
 |-------------|---------|
@@ -111,7 +130,7 @@ The full URL of the CAS service. This will be constructed from other variables i
 
 The URL to use for a logout request to CAS.
 
-## CAS Logout Redirect Services
+### CAS Logout Redirect Services
 
 | Variable | Default |
 |-------------|---------|
@@ -119,7 +138,7 @@ The URL to use for a logout request to CAS.
 
 If your server supports redirection services, enter the redirect url in this section.  If left blank, it will default to disabled.
 
-## CAS Successful Logon Redirection URL
+### CAS Successful Logon Redirection URL
 
 | Variable | Default |
 |-------------|---------|
@@ -127,7 +146,7 @@ If your server supports redirection services, enter the redirect url in this sec
 
 By default, CAS will assume that the user should be redirected to the page in which the call was initiated.  You can override this method and force the user to be redirected to a specific URL here.
 
-## Enable SAML
+### Enable SAML
 
 | Variable | Default |
 |-------------|---------|
@@ -135,7 +154,7 @@ By default, CAS will assume that the user should be redirected to the page in wh
 
 CAS Supports SAML 1.1, allowing you to retrieve more than just the user identifier.  If your CAS authentication service supports this feature, you may be able to retrieve user meta data.
 
-## CAS Protocol Version
+### CAS Protocol Version
 
 | Variable | Default |
 |-------------|---------|
@@ -143,19 +162,7 @@ CAS Supports SAML 1.1, allowing you to retrieve more than just the user identifi
 
 CAS will support version 1.0, 2.0, 3.0 of the protocol.  It is recommended to use version 2.0, 3.0, or SAML 1.1.  If you enable SAML, then that will override this configuration.
 
-## phpCAS Loggging (added in 5.0.0)
-
-| Variable | Default |
-|-------------|---------|
-| CAS_LOG | null |
-
-Sets the log method for phpCAS. phpCAS logs are verbose, multi-line, INFO log entries. Consider the implications when choosing a log approach. One of:
-
-1. null (default) = no logging
-2. laravel = use the Laravel MonoLog instance
-3. /path/to/file = create a new log at the given file path
-
-## phpCAS Verbose Errors
+### phpCAS Verbose Errors
 
 | Variable | Default |
 |-------------|---------|
@@ -163,7 +170,7 @@ Sets the log method for phpCAS. phpCAS logs are verbose, multi-line, INFO log en
 
 Enable verbose error messages from phpCAS. Not recommended for production.
 
-## CAS Masquerade
+### CAS Masquerade
 
 | Variable | Default |
 |-------------|---------|
@@ -171,7 +178,7 @@ Enable verbose error messages from phpCAS. Not recommended for production.
 
 This will cause CAS to skip authentication and assume this user id. This should only be used for developmental purposes.  The `getAttributes()` method will return null in this condition.
 
-## CAS Cookie Domain
+### CAS Cookie Domain
 
 | Variable | Default |
 |-------------|---------|
@@ -179,7 +186,7 @@ This will cause CAS to skip authentication and assume this user id. This should 
 
 The value to set in the Domain field on cookies.
 
-## Secure Cookie Flag
+### Secure Cookie Flag
 
 | Variable | Default |
 |-------------|---------|
