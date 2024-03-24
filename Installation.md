@@ -3,29 +3,19 @@ Installation of this package is through the same standard of all composer packag
 If you would like to learn more about the standards I use for version labeling, please review the Standards page in the wiki.
 
 
-Example Install Using Master Branch
+Typical Installation
 ==
-Require this package using composer from command line in your Laravel 5 directory:
+Require this package using composer from command line in your Laravel project directory:
 
-    $ composer require "subfission/cas":"<3.*"
+    $ composer require "subfission/cas":"^4.0"
 
-Require this package using composer from command line in your Laravel 6 directory:
-
-    $ composer require "subfission/cas":">=3.*"
-
-**After updating composer, add the ServiceProvider to the providers array in app/config/app.php
-
-    'Subfission\Cas\CasServiceProvider::class',
+All supported Laravel releases perform package auto-discovery. The service provider will be discovered and run as part of this process.
 
 Add the middelware to your Kernel.php file or leverage your own:
 
 	'cas.auth'  => 'Subfission\Cas\Middleware\CASAuth::class',
 	'cas.guest' => 'Subfission\Cas\Middleware\RedirectCASAuthenticated::class',
 *NOTE: I provided this sample middleware for your usage.  If you need a more custom solution, create your middleware and modify these paths accordingly.*
-
-**As well as the Facade to your app.php config file:
-
-	'Cas' => 'Subfission\Cas\Facades\Cas::class',
 
 Now publish the configuration file:
 
