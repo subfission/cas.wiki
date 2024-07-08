@@ -1,5 +1,31 @@
 # Basic Usage Example:
 
+## Route Middleware
+
+In your `routes/web.php`:
+
+    Route::get('/', function () {
+        return view('welcome');
+    })->middleware(\Subfission\Cas\Middleware\CASAuth::class);
+
+Or with an alias:
+
+    Route::get('/', function () {
+        return view('welcome');
+    })->middleware('cas.auth');
+
+You may also use route groups to assign middleware to multiple routes:
+
+    Route::middleware([\Subfission\Cas\Middleware\CASAuth::class])->group(function () {
+        Route::get('/', function () {
+            return view('welcome');
+        });
+
+        Route::get('/about', function () {
+            return view('about');
+        });
+    });
+
 ## Via Routes Login
 
     get('/auth/login', function(){
